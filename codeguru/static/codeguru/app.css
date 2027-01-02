@@ -653,6 +653,11 @@ main {
     will-change: transform;
 }
 
+.nav a.btn,
+.nav a.btn:visited {
+    color: #fff;
+}
+
 .btn:hover {
     color: #fff;
     transform: translateY(-2px);
