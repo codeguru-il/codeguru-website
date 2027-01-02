@@ -914,6 +914,9 @@ msgstr "הקובץ גדול מדי."
 msgid "Invalid signature."
 msgstr "חתימה לא תקינה."
 
+msgid "Live arena"
+msgstr "זירה חיה"
+
 #~ msgid "New Center"
 #~ msgstr "מרכז חדש"
 

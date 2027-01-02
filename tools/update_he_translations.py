@@ -171,6 +171,7 @@ TRANSLATIONS = {
     ),
     # --- challenges ---------------------------------------------------------
     "Arena": "זירה",
+    "Live arena": "זירה חיה",
     "Every war and riddle you can submit to. Locked challenges open once their requirements are solved.": (
         "כל הקרבות והחידות שאפשר להגיש להם. אתגרים נעולים ייפתחו אחרי שתפתרו את הדרישות שלהם."
     ),

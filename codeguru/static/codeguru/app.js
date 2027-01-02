@@ -185,6 +185,6 @@
             document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach(function (node) {
                 node.classList.add("is-visible");
             });
-        }, 2500);
+        }, 1200);
     });
 })();
