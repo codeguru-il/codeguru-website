@@ -180,5 +180,11 @@
         initCounters();
         initGroupFilter();
         initCopy();
+        // Fail-safe: never leave content hidden if the observer does not fire.
+        window.setTimeout(function () {
+            document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach(function (node) {
+                node.classList.add("is-visible");
+            });
+        }, 2500);
     });
 })();
