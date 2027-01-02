@@ -452,6 +452,76 @@ main {
     }
 }
 
+
+/* decorative 3D wireframe globe behind the hero ---------------------------- */
+.hero {
+    overflow: hidden;
+}
+
+.hero-globe {
+    position: absolute;
+    inset-inline-end: clamp(-80px, -2vw, 10px);
+    top: -90px;
+    width: 620px;
+    height: 620px;
+    perspective: 1200px;
+    pointer-events: none;
+    opacity: 0.75;
+    z-index: 0;
+}
+
+.hero-globe::after {
+    content: "";
+    position: absolute;
+    inset: 24%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 61, 71, 0.28), rgba(255, 61, 71, 0) 70%);
+    filter: blur(10px);
+}
+
+.hero-globe__stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: globe-spin 36s linear infinite;
+}
+
+.hero-globe__ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 61, 71, 0.20);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.hero-globe__ring--lat {
+    border-color: rgba(233, 238, 255, 0.10);
+}
+
+@keyframes globe-spin {
+    from { transform: rotateY(0deg) rotateX(12deg); }
+    to { transform: rotateY(360deg) rotateX(12deg); }
+}
+
+.hero > div:not(.hero-globe),
+.hero .stage {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 900px) {
+    .hero-globe {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-globe__stage {
+        animation: none;
+        transform: rotateY(24deg) rotateX(12deg);
+    }
+}
+
 /* 5. Hero ------------------------------------------------------------------ */
 .hero {
     position: relative;

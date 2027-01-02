@@ -188,3 +188,26 @@
         }, 1200);
     });
 })();
+
+// decorative 3D wireframe globe
+(function buildGlobe() {
+    var host = document.querySelector(".hero-globe");
+    if (!host) return;
+    var stage = document.createElement("div");
+    stage.className = "hero-globe__stage";
+    for (var i = 0; i < 12; i += 1) {
+        var ring = document.createElement("span");
+        ring.className = "hero-globe__ring";
+        ring.style.transform = "rotateY(" + (i * 15) + "deg)";
+        stage.appendChild(ring);
+    }
+    for (var j = -3; j <= 3; j += 1) {
+        var t = j / 4;
+        var scale = Math.cos(Math.asin(t));
+        var lat = document.createElement("span");
+        lat.className = "hero-globe__ring hero-globe__ring--lat";
+        lat.style.transform = "rotateX(90deg) translateZ(" + Math.round(t * 280) + "px) scale(" + scale.toFixed(3) + ")";
+        stage.appendChild(lat);
+    }
+    host.appendChild(stage);
+})();

@@ -172,6 +172,13 @@ TRANSLATIONS = {
     # --- challenges ---------------------------------------------------------
     "Arena": "זירה",
     "Live arena": "זירה חיה",
+    "Assembly source file: ": "קובץ מקור (asm): ",
+    "Binary file: ": "קובץ בינארי (bin): ",
+    "Please upload .zip file": "יש להעלות קובץ zip",
+    "Only group owner can upload solutions.": "רק בעל הקבוצה יכול להעלות פתרונות.",
+    "Last update to solution was": "העדכון האחרון לפתרון היה לפני",
+    "ago": "לפני",
+    "Last update to survivors was": "העדכון האחרון לשורדים היה לפני",
     "Every war and riddle you can submit to. Locked challenges open once their requirements are solved.": (
         "כל הקרבות והחידות שאפשר להגיש להם. אתגרים נעולים ייפתחו אחרי שתפתרו את הדרישות שלהם."
     ),
