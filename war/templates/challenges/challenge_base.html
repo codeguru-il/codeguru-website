@@ -4,45 +4,74 @@
 
 {% block content %}
 
-<b>{{ challenge.title }}</b> ( {{ challenge.start_date|date:"Y-m-d H:i:s" }} -> {{ challenge.end_date|date:"Y-m-d H:i:s" }} )
+<div class="crumbs">
+    <a href="{% url 'challenges' %}">{% trans "Challenges" %}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ challenge.title }}</span>
+</div>
 
-{% if solved_requirements %}
-
-    <h2>{% trans "Description" %}:</h2>
-        {{ challenge.description|safe|linebreaks }}
-        <br>
-        {% trans "Status" %}: <strong>{% if challenge.active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</strong>
-    <br>
-
-    {% if challenge.active %}
-
-        {% if user.profile.group %}
-            {% block 'challenge_fields' %}{% endblock %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{{ challenge.start_date|date:"d.m.Y H:i" }} → {{ challenge.end_date|date:"d.m.Y H:i" }}</div>
+        <h1>{{ challenge.title }}</h1>
+    </div>
+    <div class="row">
+        {% if challenge.active %}
+            <span class="pill pill--live">{% trans "Active" %}</span>
         {% else %}
-            {% trans "You must have a group to participate in a challenge." %}
+            <span class="pill pill--off">{% trans "Inactive" %}</span>
         {% endif %}
+    </div>
+</div>
 
-    {% else %}
-        {% trans "Challenge ended!" %}
-    {% endif %}
+<div class="split">
+    <section class="card card--flat" data-reveal>
+        <h2 class="card__title">{% trans "Description" %}</h2>
+        <div class="dim">{{ challenge.description|safe|linebreaks }}</div>
 
-{% else %}
-    <br><br>
-    {% if required %}
-        {% trans "required riddles to unlock this one are:" %}
-        <ul>
-        {% for challenge in required %}
-            <li>
-                {% if challenge.0|classname == "Riddle" %}
-                    <a href="{% url 'riddle_page' challenge.0.id %}">{{ challenge.0.title }}</a>
+        {% if not solved_requirements %}
+            <hr>
+            <h3>{% trans "Locked" %}</h3>
+            <p class="dim">{% trans "Solve these first to unlock this challenge:" %}</p>
+            <ul class="requirements">
+                {% for requirement in required %}
+                    <li>
+                        <span class="tick {% if requirement.1 %}tick--done{% endif %}" aria-hidden="true">{% if requirement.1 %}✓{% else %}·{% endif %}</span>
+                        {% if requirement.0|classname == "Riddle" %}
+                            <a href="{% url 'riddle_page' requirement.0.id %}">{{ requirement.0.title }}</a>
+                        {% else %}
+                            <a href="{% url 'war_page' requirement.0.id %}">{{ requirement.0.title }}</a>
+                        {% endif %}
+                        <span class="muted mono">{{ requirement.0|classname }}</span>
+                        <span class="muted">{% if requirement.1 %}{% trans "Solved" %}{% else %}{% trans "Not solved" %}{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+
+    <aside class="stack">
+        {% if solved_requirements %}
+            {% if challenge.active %}
+                {% if user.profile.group %}
+                    <section class="card" data-reveal="80">
+                        {% block challenge_fields %}{% endblock %}
+                    </section>
                 {% else %}
-                    <a href="{% url 'war_page' challenge.0.id %}">{{ challenge.0.title }}</a>
+                    <div class="notice">
+                        <span class="notice__icon" aria-hidden="true">i</span>
+                        <div>{% trans "You need a group to take part in a challenge." %}
+                            <a href="{% url 'group' %}">{% trans "Open or join a group" %}</a></div>
+                    </div>
                 {% endif %}
-                 - {{ challenge.1|yesno:"Solved,Didn't solve" }} ({{challenge.0|classname}})</li>
-        {% endfor %}
-        </ul>
-    {% endif %}
-
-{% endif %}
+            {% else %}
+                <div class="notice">
+                    <span class="notice__icon" aria-hidden="true">i</span>
+                    <div>{% trans "This challenge has ended." %}</div>
+                </div>
+            {% endif %}
+        {% endif %}
+    </aside>
+</div>
 
 {% endblock %}
