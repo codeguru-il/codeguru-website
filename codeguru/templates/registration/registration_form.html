@@ -1,11 +1,51 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block content %}
-<form method="post" action=".">
-  {% csrf_token %}
-  {{ form.as_p }}
+{% block title %}{% trans "Sign up" %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
 
-  <input type="submit" value="{% trans 'Submit' %}" />
-</form>
+{% block content %}
+<div class="auth">
+    <section class="auth__panel" data-reveal style="max-width: 560px;">
+        <div class="eyebrow">{% trans "Registration" %}</div>
+        <h1>{% trans "Sign up" %}</h1>
+        <p class="dim">{% trans "One account per participant. After signing up you can open a group or join one with an invite link." %}</p>
+
+        {% if form.errors %}
+            <div class="notice notice--error">
+                <span class="notice__icon" aria-hidden="true">!</span>
+                <div>
+                    <strong>{% trans "Check the fields below:" %}</strong>
+                    <ul>
+                        {% for field in form %}
+                            {% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
+
+        <form method="post" action=".">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="btn btn--block" type="submit">{% trans "Create account" %}</button>
+            </div>
+        </form>
+
+        <p class="mt-3 dim">
+            {% trans "Already registered?" %} <a href="{% url 'login' %}">{% trans "Log in" %}</a>
+        </p>
+    </section>
+
+    <aside class="auth__aside" data-reveal="100">
+        <div class="eyebrow">{% trans "Before you sign up" %}</div>
+        <h2>{% trans "What you need" %}</h2>
+        <ul class="auth__list">
+            <li><b>01</b><span>{% trans "Your full name, an email address and a phone number." %}</span></li>
+            <li><b>02</b><span>{% trans "The name of your center — the school or program you compete for." %}</span></li>
+            <li><b>03</b><span>{% trans "A group name with English letters, digits and underscores only." %}</span></li>
+        </ul>
+    </aside>
+</div>
 {% endblock %}

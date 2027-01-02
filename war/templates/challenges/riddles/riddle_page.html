@@ -1,32 +1,35 @@
 {% extends "../challenge_base.html" %}
 {% load i18n %}
 
-{% block 'challenge_fields' %}
+{% block challenge_fields %}
+<h2 class="card__title">{% trans "Submit a solution" %}</h2>
 
-<br>
-
-{% if user.profile.group.owner == user and challenge.active %}
-
-    <strong>{% trans "Please upload .zip file" %}</strong><br>
-
-    {% if current_solution %}
-        {% trans "Last update to solution was" %} {{ current_solution.upload_date|timesince }} {% trans "ago" %}: 
-        <a href="{% url 'riddle_download' id=challenge.id %}">{% trans "Download" %}</a>
-    {% endif %}
-
-    <form method="post" action="{{ challenge.id }}" enctype="multipart/form-data">
-        {% csrf_token %} 
-        {{ form.as_p }}
-
-        <input type="submit" value="{% trans 'Upload' %}" />
-        <input type="hidden" name="next" value="{{ next }}" />
-    </form>
-
-{% else %}
-
-    {% trans "Only group owner can upload solutions." %}
-
+{% if current_solution %}
+    <div class="notice notice--ok">
+        <span class="notice__icon" aria-hidden="true">✓</span>
+        <div>
+            {% trans "Last update" %}: {{ current_solution.upload_date|timesince }} {% trans "ago" %}
+            · <a href="{% url 'riddle_download' id=challenge.id %}">{% trans "Download" %}</a>
+        </div>
+    </div>
 {% endif %}
 
+{% if user.profile.group.owner == user %}
+    <p class="dim">{% trans "Upload a single .zip file with your solution." %}</p>
+    <form method="post" action="{{ challenge.id }}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="dropzone">
+            {{ form.as_p }}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="form-actions">
+            <button class="btn" type="submit">{% trans "Upload" %}</button>
+        </div>
+    </form>
+{% else %}
+    <div class="notice">
+        <span class="notice__icon" aria-hidden="true">i</span>
+        <div>{% trans "Only the group owner can upload solutions." %}</div>
+    </div>
+{% endif %}
 {% endblock %}
-

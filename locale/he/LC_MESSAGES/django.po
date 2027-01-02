@@ -16,8 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % "
-"1 == 0) ? 1: (n % 10 == 0 && n % 1 == 0 && n > 10) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: (n % 10 == 0 && n % 1 == 0 && n > 10) ? 2 : 3;\n"
 
 #: .\codeguru\forms.py:11
 msgid "Email"
@@ -310,8 +309,11 @@ msgid "Group already exists. try choosing another name."
 msgstr "שם הקבוצה תפוס. יש לבחור שם אחר."
 
 #: .\codeguru\views.py:57
-msgid "Group name is invalid. Groups names may only include alphanumerical characters and underscores"
-msgstr "שם הקבוצה איננו תקין. שם קבוצה יכול להכיל רק ספרות, אותיות אנגליות וקו תחתון"
+msgid ""
+"Group name is invalid. Groups names may only include alphanumerical "
+"characters and underscores"
+msgstr ""
+"שם הקבוצה איננו תקין. שם קבוצה יכול להכיל רק ספרות, אותיות אנגליות וקו תחתון"
 
 #: .\codeguru\views.py:99
 msgid "Center {} already exists."
@@ -442,12 +444,480 @@ msgstr "העלאה נכשלה. החידה לא פעילה."
 msgid "War not found"
 msgstr "אתגר המלחמה לא נמצא."
 
+msgid "Submission arena"
+msgstr "זירת ההגשות"
+
+msgid "Main navigation"
+msgstr "ניווט ראשי"
+
+msgid "Footer"
+msgstr "תחתית העמוד"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Menu"
+msgstr "תפריט"
+
+msgid "Skip to content"
+msgstr "דילוג לתוכן"
+
+msgid "Competition page"
+msgstr "עמוד התחרות"
+
+msgid "Rules"
+msgstr "תקנון"
+
+msgid "Tutorial"
+msgstr "מדריך"
+
+msgid "Contact"
+msgstr "צור קשר"
+
+msgid "Your arena"
+msgstr "הזירה שלכם"
+
+msgid "starts here"
+msgstr "מתחילה כאן"
+
+msgid ""
+"This is the submission site of the CodeGuru Xtreme competition: upload your "
+"survivors, submit solutions and follow every group in the arena."
+msgstr ""
+"זה אתר ההגשות של תחרות קודגורו אקסטרים: מעלים שורדים, מגישים פתרונות ועוקבים"
+" אחרי כל הקבוצות בזירה."
+
+msgid "My group"
+msgstr "הקבוצה שלי"
+
+msgid "Groups"
+msgstr "קבוצות"
+
+msgid "Participants"
+msgstr "משתתפים"
+
+msgid "Open challenges"
+msgstr "אתגרים פתוחים"
+
+msgid "Message board"
+msgstr "לוח מודעות"
+
+msgid "Latest updates"
+msgstr "עדכונים אחרונים"
+
+msgid "No messages yet. Stay tuned."
+msgstr "אין עדיין הודעות. עוד עדכונים בקרוב."
+
+msgid "Registered groups"
+msgstr "קבוצות רשומות"
+
+msgid "Who is in the arena"
+msgstr "מי בזירה"
+
+msgid "groups"
+msgstr "קבוצות"
+
+msgid "Search group or center…"
+msgstr "חיפוש קבוצה או מרכז…"
+
+msgid "Search groups"
+msgstr "חיפוש קבוצות"
+
+msgid "No groups are registered yet."
+msgstr "עוד לא נרשמו קבוצות."
+
+msgid "No group matches that search."
+msgstr "אין קבוצה שמתאימה לחיפוש."
+
+msgid "How it works"
+msgstr "איך זה עובד"
+
+msgid "From sign-up to submission"
+msgstr "מהרישום ועד להגשה"
+
+msgid "Create an account"
+msgstr "פתחו חשבון"
+
+msgid ""
+"Sign up with your name, school and a phone number, then pick your "
+"competition."
+msgstr "נרשמים עם שם, בית ספר ומספר טלפון, ובוחרים תחרות."
+
+msgid "Join or open a group"
+msgstr "הצטרפו לקבוצה או פתחו אחת"
+
+msgid ""
+"Three members per group. The owner shares an invite link and everyone joins "
+"in one click."
+msgstr "שלושה חברים בקבוצה. הבעלים משתף קישור הזמנה וכולם מצטרפים בלחיצה."
+
+msgid "Submit and compete"
+msgstr "מגישים ומתחרים"
+
+msgid ""
+"Upload survivors and solutions before the deadline, and watch your score in "
+"the arena."
+msgstr "מעלים שורדים ופתרונות לפני מועד הסגירה, ועוקבים אחרי הניקוד בזירה."
+
+msgid "Members"
+msgstr "חברים"
+
+msgid "members"
+msgstr "חברים"
+
+msgid "Leave group"
+msgstr "יציאה מהקבוצה"
+
+msgid "Invite teammates"
+msgstr "הזמנת חברים"
+
+msgid "Share this link with your teammates. Up to three members per group."
+msgstr "שתפו את הקישור עם החברים. עד שלושה חברים בקבוצה."
+
+msgid "Invite link"
+msgstr "קישור הזמנה"
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Invite link copied"
+msgstr "קישור ההזמנה הועתק"
+
+msgid "Generate invite link"
+msgstr "יצירת קישור הזמנה"
+
+msgid "Group data"
+msgstr "פרטי הקבוצה"
+
+msgid "Center"
+msgstr "מרכז"
+
+msgid "No center"
+msgstr "ללא מרכז"
+
+msgid "Your group"
+msgstr "הקבוצה שלכם"
+
+msgid "Open a group"
+msgstr "פתיחת קבוצה"
+
+msgid ""
+"A group is up to three participants from the same center. Once it exists you"
+" can invite the rest."
+msgstr ""
+"קבוצה היא עד שלושה משתתפים מאותו מרכז. אחרי שהיא קיימת אפשר להזמין את השאר."
+
+msgid ""
+"Group names may only include English letters, digits and underscores — no "
+"spaces."
+msgstr ""
+"שמות קבוצות יכולים לכלול אותיות אנגליות, ספרות וקו תחתון בלבד — בלי רווחים."
+
+msgid "Create group"
+msgstr "יצירת קבוצה"
+
+msgid "Add a new center"
+msgstr "הוספת מרכז חדש"
+
+msgid "Before you start"
+msgstr "לפני שמתחילים"
+
+msgid "Pick the center you are competing for. If it is missing, add it first."
+msgstr "בחרו את המרכז שאתם מתחרים בשמו. אם הוא חסר — הוסיפו אותו קודם."
+
+msgid "Pick the competition you registered to."
+msgstr "בחרו את התחרות שאליה נרשמתם."
+
+msgid "Send the invite link to the two teammates you want in your group."
+msgstr "שלחו את קישור ההזמנה לשני החברים שתרצו בקבוצה."
+
+msgid "Registration for this competition has closed."
+msgstr "ההרשמה לתחרות הזו נסגרה."
+
+msgid "Profile"
+msgstr "פרופיל"
+
+msgid "Score"
+msgstr "ניקוד"
+
+msgid "Account"
+msgstr "חשבון"
+
+msgid "Phone"
+msgstr "טלפון"
+
+msgid "Delete profile"
+msgstr "מחיקת פרופיל"
+
+msgid "Deleting your profile removes your account and cannot be undone."
+msgstr "מחיקת הפרופיל מוחקת את החשבון ואי אפשר לשחזר אותו."
+
+msgid "Are you sure? This cannot be undone."
+msgstr "בטוחים? אי אפשר לבטל את הפעולה."
+
+msgid "Create or join a group"
+msgstr "פתחו קבוצה או הצטרפו לאחת"
+
+msgid "Centers"
+msgstr "מרכזים"
+
+msgid "Add a center"
+msgstr "הוספת מרכז"
+
+msgid ""
+"The ticker is three English letters, for example GSA or TOM. It appears next"
+" to every group from that center."
+msgstr ""
+"המזהה הוא שלוש אותיות אנגליות, למשל GSA או TOM. הוא מופיע ליד כל קבוצה "
+"מהמרכז."
+
+msgid "Create center"
+msgstr "יצירת מרכז"
+
+msgid "Back"
+msgstr "חזרה"
+
+msgid "New center"
+msgstr "מרכז חדש"
+
+msgid "Center not found"
+msgstr "המרכז לא נמצא"
+
+msgid "No groups from this center yet."
+msgstr "אין עדיין קבוצות מהמרכז הזה."
+
+msgid "Something needs your attention"
+msgstr "משהו דורש את תשומת הלב"
+
+msgid "Notice"
+msgstr "הודעה"
+
+msgid "Please fix the fields below:"
+msgstr "צריך לתקן את השדות הבאים:"
+
+msgid "Back to the arena"
+msgstr "חזרה לזירה"
+
+msgid "Go back"
+msgstr "חזרה אחורה"
+
+msgid "Welcome back"
+msgstr "ברוכים השבים"
+
+msgid ""
+"Enter the arena: submit survivors, upload solutions and follow your group."
+msgstr "נכנסים לזירה: מעלים שורדים, מגישים פתרונות ועוקבים אחרי הקבוצה."
+
+msgid "Username"
+msgstr "שם משתמש"
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "The username or password is incorrect. Please try again."
+msgstr "שם המשתמש או הסיסמה שגויים. נסו שוב."
+
+msgid "Forgot your password?"
+msgstr "שכחתם סיסמה?"
+
+msgid "No account yet?"
+msgstr "אין לכם חשבון?"
+
+msgid "Teams of three, one arena"
+msgstr "צוותים של שלושה, זירה אחת"
+
+msgid "Write survivors in 8086 assembly and upload them before the deadline."
+msgstr "כותבים שורדים באסמבלי 8086 ומעלים אותם לפני מועד הסגירה."
+
+msgid "Submit riddle solutions as a single zip per group."
+msgstr "מגישים פתרון חידה כקובץ zip אחד לכל קבוצה."
+
+msgid "The group owner uploads; every member can follow the group page."
+msgstr "בעל הקבוצה מעלה; כל חבר יכול לעקוב אחרי עמוד הקבוצה."
+
+msgid "Registration"
+msgstr "הרשמה"
+
+msgid ""
+"One account per participant. After signing up you can open a group or join "
+"one with an invite link."
+msgstr ""
+"חשבון אחד לכל משתתף. אחרי ההרשמה אפשר לפתוח קבוצה או להצטרף לאחת עם קישור "
+"הזמנה."
+
+msgid "Check the fields below:"
+msgstr "בדקו את השדות הבאים:"
+
+msgid "Create account"
+msgstr "יצירת חשבון"
+
+msgid "Already registered?"
+msgstr "כבר רשומים?"
+
+msgid "Before you sign up"
+msgstr "לפני ההרשמה"
+
+msgid "What you need"
+msgstr "מה צריך"
+
+msgid "Your full name, an email address and a phone number."
+msgstr "שם מלא, כתובת אימייל ומספר טלפון."
+
+msgid "The name of your center — the school or program you compete for."
+msgstr "שם המרכז — בית הספר או התוכנית שאתם מתחרים בשמה."
+
+msgid "A group name with English letters, digits and underscores only."
+msgstr "שם קבוצה באותיות אנגליות, ספרות וקו תחתון בלבד."
+
+msgid "Arena"
+msgstr "זירה"
+
+msgid ""
+"Every war and riddle you can submit to. Locked challenges open once their "
+"requirements are solved."
+msgstr ""
+"כל הקרבות והחידות שאפשר להגיש להם. אתגרים נעולים ייפתחו אחרי שתפתרו את "
+"הדרישות שלהם."
+
+msgid "total"
+msgstr "סה״כ"
+
+msgid "War"
+msgstr "קרב"
+
+msgid "Riddle"
+msgstr "חידה"
+
+msgid "No challenges yet. Stay tuned."
+msgstr "אין עדיין אתגרים. עוד עדכונים בקרוב."
+
+msgid "Locked"
+msgstr "נעול"
+
+msgid "Solve these first to unlock this challenge:"
+msgstr "פתרו את אלה כדי לפתוח את האתגר:"
+
+msgid "Solved"
+msgstr "נפתר"
+
+msgid "Not solved"
+msgstr "לא נפתר"
+
+msgid "You need a group to take part in a challenge."
+msgstr "כדי להשתתף באתגר צריך קבוצה."
+
+msgid "Open or join a group"
+msgstr "פתחו קבוצה או הצטרפו"
+
+msgid "This challenge has ended."
+msgstr "האתגר הזה הסתיים."
+
+msgid "Submit a solution"
+msgstr "הגשת פתרון"
+
+msgid "Last update"
+msgstr "עדכון אחרון"
+
+msgid "Upload a single .zip file with your solution."
+msgstr "מעלים קובץ zip אחד עם הפתרון."
+
+msgid "Only the group owner can upload solutions."
+msgstr "רק בעל הקבוצה יכול להעלות פתרונות."
+
+msgid "Submit survivors"
+msgstr "העלאת שורדים"
+
+msgid "Download the previous upload from the field below"
+msgstr "אפשר להוריד את ההעלאה הקודמת מהשדה שלמטה"
+
+msgid "Only the group owner can upload survivors."
+msgstr "רק בעל הקבוצה יכול להעלות שורדים."
+
+msgid "10 digits, for example 0501234567."
+msgstr "10 ספרות, למשל 0501234567."
+
+msgid "Group name"
+msgstr "שם קבוצה"
+
+msgid "Choose a center"
+msgstr "בחירת מרכז"
+
+msgid "Choose a competition"
+msgstr "בחירת תחרות"
+
+msgid "English letters, digits and underscores only."
+msgstr "אותיות אנגליות, ספרות וקו תחתון בלבד."
+
+msgid "Your school or program. Missing? Add a new center first."
+msgstr "בית הספר או התוכנית שלכם. חסר? הוסיפו מרכז חדש קודם."
+
+msgid "The competition you registered to."
+msgstr "התחרות שאליה נרשמתם."
+
+msgid "This username is already taken."
+msgstr "שם המשתמש הזה תפוס."
+
+msgid "An account with this email already exists."
+msgstr "כבר קיים חשבון עם האימייל הזה."
+
+msgid "Phone number may only contain digits."
+msgstr "מספר הטלפון יכול להכיל ספרות בלבד."
+
+msgid "The ticker must be exactly 3 English letters, for example GSA."
+msgstr "המזהה חייב להיות שלוש אותיות אנגליות בדיוק, למשל GSA."
+
+msgid "A center ticker must be exactly 3 characters."
+msgstr "מזהה מרכז חייב להיות 3 תווים בדיוק."
+
+msgid "Center %(ticker)s already exists."
+msgstr "המרכז %(ticker)s כבר קיים."
+
+msgid "Center not found."
+msgstr "המרכז לא נמצא."
+
+msgid "Group created. Invite your teammates next."
+msgstr "הקבוצה נוצרה. עכשיו אפשר להזמין את החברים."
+
+msgid "Your profile was deleted."
+msgstr "הפרופיל נמחק."
+
+msgid "Center created."
+msgstr "המרכז נוצר."
+
+msgid "Welcome to the arena."
+msgstr "ברוכים הבאים לזירה."
+
+msgid "You joined the group."
+msgstr "הצטרפתם לקבוצה."
+
+msgid "You left the group."
+msgstr "יצאתם מהקבוצה."
+
+msgid "Only a group owner can create an invite link."
+msgstr "רק בעל קבוצה יכול ליצור קישור הזמנה."
+
+msgid "Invalid invite link."
+msgstr "קישור הזמנה לא תקין."
+
+msgid "Sorry, a group can have at most 3 members."
+msgstr "מצטערים, קבוצה יכולה להכיל עד 3 חברים."
+
+msgid "Group already exists. Try choosing another name."
+msgstr "הקבוצה כבר קיימת. נסו שם אחר."
+
+msgid "Survivor may not be empty."
+msgstr "השורד לא יכול להיות ריק."
+
+msgid "Too large."
+msgstr "הקובץ גדול מדי."
+
+msgid "Invalid signature."
+msgstr "חתימה לא תקינה."
+
 #~ msgid "New Center"
 #~ msgstr "מרכז חדש"
 
 #, fuzzy
-#~| msgid ""
-#~| "Note: Center name should be presented using 3 capital letters in English."
 #~ msgid ""
 #~ "Note: Center name should be presented using 3 CAPITAL letters in English."
 #~ msgstr "שים לב: שם המרכז חייב להיות מורכב מ-3 אותיות גדולות באנגלית."
@@ -468,7 +938,6 @@ msgstr "אתגר המלחמה לא נמצא."
 #~ msgstr "שדה חובה"
 
 #, fuzzy
-#~| msgid "Description"
 #~ msgid "Duration"
 #~ msgstr "תיאור"
 
@@ -476,29 +945,24 @@ msgstr "אתגר המלחמה לא נמצא."
 #~ msgstr ":"
 
 #, fuzzy
-#~| msgid "Delete Profile"
 #~ msgid "Delete"
 #~ msgstr "מחק פרופיל"
 
 #, fuzzy
-#~| msgid "Not member"
 #~ msgid "September"
 #~ msgstr "לא משתמש"
 
 #, fuzzy
-#~| msgid "Not member"
 #~ msgctxt "alt. month"
 #~ msgid "September"
 #~ msgstr "לא משתמש"
 
 #, fuzzy
-#~| msgid "Not member"
 #~ msgctxt "alt. month"
 #~ msgid "November"
 #~ msgstr "לא משתמש"
 
 #, fuzzy
-#~| msgid "Note: Spaces are not allowed in the group name."
 #~ msgid "Directory indexes are not allowed here."
 #~ msgstr "שים לב: אין להשתמש ברווחים בשם הקבוצה."
 

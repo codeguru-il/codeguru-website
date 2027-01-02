@@ -1,17 +1,29 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block title %}{% trans "New center" %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
+
 {% block content %}
 
-{% trans "Create Center:" %}<br>
-<form method="post" action="{% url 'new_center' %}">
-    {% csrf_token %} 
-    <strong>{% trans "Note: Ticker must be 3 chars long." %}</strong><br>
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{% trans "Centers" %}</div>
+        <h1>{% trans "Add a center" %}</h1>
+        <p class="lede">{% trans "The ticker is three English letters, for example GSA or TOM. It appears next to every group from that center." %}</p>
+    </div>
+</div>
 
-    {{ form.as_p }}
+<div class="split">
+    <section class="card" data-reveal>
+        <form method="post" action="{% url 'new_center' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="btn" type="submit">{% trans "Create center" %}</button>
+                <a class="btn btn--ghost" href="{% url 'group' %}">{% trans "Back" %}</a>
+            </div>
+        </form>
+    </section>
+</div>
 
-    <input type="submit" value="{% trans 'Create New Center' %}" />
-</form>
-
-
-{% endblock content %}
+{% endblock %}

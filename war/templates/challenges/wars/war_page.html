@@ -1,31 +1,49 @@
 {% extends "../challenge_base.html" %}
 {% load i18n %}
 
-{% block 'challenge_fields' %}
+{% block challenge_fields %}
+<h2 class="card__title">{% trans "Submit survivors" %}</h2>
 
-{% if user.profile.group.owner == user and challenge.active %}
 {% if prev_upload %}
-{% trans "Last update to survivors was" %} {{ prev_upload.upload_date|timesince }} {% trans "ago" %}
+    <div class="notice notice--ok">
+        <span class="notice__icon" aria-hidden="true">✓</span>
+        <div>{% trans "Last update" %}: {{ prev_upload.upload_date|timesince }} {% trans "ago" %}</div>
+    </div>
 {% endif %}
-<form enctype="multipart/form-data" method="post" action="{{ challenge.id }}">
-    {% csrf_token %}
-    {{ form.errors }}
-    {% regroup form by field.group as field_groups %}
-    {% for field_group in field_groups %}
-        <br>{% trans "Survivor" %} {{field_group.grouper}}<br>
-        {% for field in field_group.list %}
-            {{field.label}}
-            {{field}}
-            {% if prev_upload %}
-                <a href="{% url 'war_download' id=challenge.id fieldname=field.name %}">{% trans "Download" %}</a>
-            {% endif %}
-            <br>
-        {% endfor %} 
-    {% endfor %}
 
-    <br><input type="submit" value="{% trans 'Upload' %}" />
-    <input type="hidden" name="next" value="{{ next }}" />
-</form>
+{% if user.profile.group.owner == user %}
+    <form enctype="multipart/form-data" method="post" action="{{ challenge.id }}">
+        {% csrf_token %}
+        {{ form.errors }}
+        {% regroup form by field.group as field_groups %}
+        {% for field_group in field_groups %}
+            <div class="survivor">
+                <div class="survivor__head">
+                    <span class="survivor__title">{% trans "Survivor" %} {{ field_group.grouper }}</span>
+                    {% if prev_upload %}
+                        <span class="mono muted">{% trans "Download the previous upload from the field below" %}</span>
+                    {% endif %}
+                </div>
+                {% for field in field_group.list %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if prev_upload %}
+                            <a class="mono" href="{% url 'war_download' id=challenge.id fieldname=field.name %}">{% trans "Download" %}</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="form-actions">
+            <button class="btn" type="submit">{% trans "Upload" %}</button>
+        </div>
+    </form>
+{% else %}
+    <div class="notice">
+        <span class="notice__icon" aria-hidden="true">i</span>
+        <div>{% trans "Only the group owner can upload survivors." %}</div>
+    </div>
 {% endif %}
-    
 {% endblock %}

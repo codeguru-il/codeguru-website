@@ -1,21 +1,52 @@
 {% extends "base.html" %}
 {% load i18n %}
+
+{% block title %}{{ user.username }} · {% trans "CodeGuru Xtreme" %}{% endblock %}
+
 {% block content %}
 
-<div class="row my-3 p-3">
-    <h1>{{user.username}}</h1>
-    <p>{% trans "Your score is" %} {{user.profile.score}}</p>
-
-    <form method="post" action="{% url 'delete_profile' %}" onsubmit="return confirm('Are you sure?');">
-        {% csrf_token %}
-        <input type="submit" value='{% trans "Delete Profile" %}' />
-    </form>
-
-    {% if user.profile.group %}
-        <p>{% trans "Your group is" %} <a href="{% url 'group' %}">{{user.profile.group.name}} </a></p>
-    {% else %}
-        <a href="{% url 'group' %}">{% trans "Create a group" %}</a>
-    {% endif %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{% trans "Profile" %}</div>
+        <h1>{{ user.username }}</h1>
+    </div>
+    <span class="pill">{% trans "Score" %} · {{ user.profile.score }}</span>
 </div>
 
-{% endblock content %}
+<div class="split">
+    <section class="card card--flat" data-reveal>
+        <h2 class="card__title">{% trans "Account" %}</h2>
+        <dl class="kv">
+            <dt>{% trans "Name" %}</dt>
+            <dd>{{ user.get_full_name|default:user.username }}</dd>
+            <dt>{% trans "Email" %}</dt>
+            <dd>{{ user.email|default:"—" }}</dd>
+            <dt>{% trans "Phone" %}</dt>
+            <dd class="mono">{{ user.profile.phone|default:"—" }}</dd>
+            <dt>{% trans "Group" %}</dt>
+            <dd>
+                {% if user.profile.group %}
+                    <a href="{% url 'group' %}">{{ user.profile.group.name }}</a>
+                {% else %}
+                    <a href="{% url 'group' %}">{% trans "Create or join a group" %}</a>
+                {% endif %}
+            </dd>
+            <dt>{% trans "Score" %}</dt>
+            <dd>{{ user.profile.score }}</dd>
+        </dl>
+        <div class="form-actions">
+            <a class="btn btn--ghost btn--sm" href="{% url 'password_change' %}">{% trans "Change password" %}</a>
+        </div>
+    </section>
+
+    <aside class="card" data-reveal="80" style="border-color: rgba(224, 32, 43, 0.35);">
+        <h2 class="card__title">{% trans "Delete profile" %}</h2>
+        <p class="dim">{% trans "Deleting your profile removes your account and cannot be undone." %}</p>
+        <form method="post" action="{% url 'delete_profile' %}" onsubmit="return confirm('{% trans "Are you sure? This cannot be undone." %}');">
+            {% csrf_token %}
+            <button class="btn btn--danger btn--sm" type="submit">{% trans "Delete profile" %}</button>
+        </form>
+    </aside>
+</div>
+
+{% endblock %}

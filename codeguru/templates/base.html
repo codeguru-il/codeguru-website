@@ -1,108 +1,114 @@
-{% load static %}
-{% load i18n %}
-{% get_current_language as LANGUAGE_CODE %}
-<!DOCTYPE html>
-<html lang="en">
-
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'he' %}rtl{% else %}ltr{% endif %}">
 <head>
-    <link rel="stylesheet" href="{{ STATIC_URL }}style.css"/>
-    <title>{% block title %}CodeGuru Xtreme{% endblock %}</title>
-    {% if LANGUAGE_CODE == "he" %}
-        <style> html {
-            direction: rtl
-        } </style>
-    {% else %}
-        <style> html {
-            direction: ltr
-        } </style>
-    {% endif %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% trans "CodeGuru Xtreme" %}{% endblock %}</title>
+    <meta name="description" content="{% trans 'CodeGuru Xtreme submission site — upload survivors, submit solutions and follow the groups.' %}">
+    <meta name="theme-color" content="#070a12">
+    <script>document.documentElement.classList.add("js");</script>
+    <meta property="og:title" content="{% block og_title %}{% trans 'CodeGuru Xtreme' %}{% endblock %}">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="{% static 'codeguru/app.css' %}">
+    <link rel="icon" href="{% static 'codeguru/favicon.svg' %}" type="image/svg+xml">
+    <script src="{% static 'codeguru/app.js' %}" defer></script>
 </head>
-
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
-
-    * {
-        font-size: 22px;
-        color: #4AF626;
-        font-family: 'Space Mono', 'Courier New', monospace;
-        background-color: rgb(24, 26, 27);
-        outline: none;
-    }
-
-    input {
-        border: 5px solid green;
-    }
-
-    button.link {
-        background: none;
-        border: none;
-        text-decoration: underline;
-        cursor: pointer;
-    }
-    
-    small {
-        font-size: 80%;
-    }
-
-</style>
-
 <body>
-<div id="header">
+<a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
 
-    {% block header %}
-        {% comment %} <img src="{% static 'codeguru/logo.svg' %}" alt="logo" style="height: 7em; margin-bottom: 40px;"/><br> {% endcomment %}
-        <h1>{% trans "CodeGuru Xtreme" %} 2027</h1><br>
-        <a href="{% url 'index' %}">{% trans "Home" %}</a> |
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <a class="brand" href="{% url 'index' %}">
+            <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle class="mark-sphere" cx="32" cy="24" r="17"/>
+                <path class="mark-figure" d="M32 40c3.6 0 6.5 2.9 6.5 6.5 0 2.1-1 4-2.6 5.2l5.4 9.3h-5.2l-4.1-7.3-4.1 7.3h-5.2l5.4-9.3A6.5 6.5 0 0 1 25.5 46.5C25.5 42.9 28.4 40 32 40Zm0 3.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/>
+                <path class="mark-figure" d="M20.6 33.4 13 26.8l3.4-3.4 7.6 6.6-3.4 3.4Zm22.8 0 3.4-3.4 7.6 6.6-3.4 3.4-7.6-6.6Z"/>
+            </svg>
+            <span>
+                CodeGuru <span style="color: var(--red)">Xtreme</span>
+                <small>{% trans "Submission arena" %}</small>
+            </span>
+        </a>
 
-        {% if user.is_authenticated %}
-            <a href="{% url 'group' %}">{% trans "Group" %}</a> |
-            <a href="{% url 'challenges' %}">{% trans "Challenges" %}</a> |
-            {% if user.is_superuser %}
-                <a href="/admin">{% trans "Admin" %}</a> |
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+            <span></span>
+            <span class="sr-only">{% trans "Menu" %}</span>
+        </button>
+
+        <nav class="nav" id="primary-nav" data-nav aria-label="{% trans 'Main navigation' %}">
+            <a class="nav__link" href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>{% trans "Home" %}</a>
+            {% if user.is_authenticated %}
+                <a class="nav__link" href="{% url 'group' %}" {% if request.resolver_match.url_name == 'group' %}aria-current="page"{% endif %}>{% trans "Group" %}</a>
+                <a class="nav__link" href="{% url 'challenges' %}" {% if 'challenge' in request.resolver_match.url_name %}aria-current="page"{% endif %}>{% trans "Challenges" %}</a>
+                {% if user.is_superuser %}
+                    <a class="nav__link" href="/admin">{% trans "Admin" %}</a>
+                {% endif %}
+                <a class="nav__link nav__link--user" href="{% url 'profile' %}">
+                    <span class="avatar" aria-hidden="true">{{ user.username|slice:":2" }}</span>
+                    <span>{{ user.username }}</span>
+                </a>
+                <form action="{% url 'logout' %}" method="post" style="display: contents;">
+                    {% csrf_token %}
+                    <button class="nav__link" type="submit">{% trans "Log out" %}</button>
+                </form>
+            {% else %}
+                <a class="nav__link" href="{% url 'login' %}">{% trans "Log in" %}</a>
+                <a class="btn btn--sm" href="{% url 'register' %}">{% trans "Sign up" %}</a>
             {% endif %}
-            {% trans "Logged in" %}: <a href="{% url 'profile' %}">{{ user.username }}</a>
-            <form action="{% url 'logout' %}" method="post" style="display: inline;">
-                {% csrf_token %}
-                (<button class="link" type="submit">{% trans "Log out" %}</button>
-            </form> |
-            <a href="{% url 'password_change' %}">{% trans "Change password" %}</a>)
-            <img src="{{ user.profile.picture.url }}" style="height:1em"/>
-        {% else %}
-            <a href="{% url 'login' %}">{% trans "Log in" %}</a> |
-            <a href="{% url 'register' %}">{% trans "Sign up" %}</a>
-        {% endif %} |
-        <form action="{% url 'set_language' %}" method="POST" style="display: inline;">
-            {% csrf_token %}
-            <input name="next" type="hidden" value="{{ request.path }}"/>
-            <input name="language" type="hidden" value="he"/>
-            {% comment %} <input type="image" src="{% static 'codeguru/he.svg' %}" style="height:1em"/> {% endcomment %}
-            <input type="submit" value="{% trans "Hebrew" %}"/>
-        </form>
-        &nbsp;
-        <form action="{% url 'set_language' %}" method="POST" style="display:inline;">
-            {% csrf_token %}
-            <input name="next" type="hidden" value="{{ request.path }}"/>
-            <input name="language" type="hidden" value="en"/>
-            {% comment %} <input type="image" src="{% static 'codeguru/en.svg' %}" style="height:1em"/> {% endcomment %}
-            <input type="submit" value="{% trans "English" %}"/>
-        </form>
-        <hr/>
-    {% endblock %}
-</div>
 
-<div id="content">
+            <div class="lang" role="group" aria-label="{% trans 'Language' %}">
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <input name="language" type="hidden" value="he">
+                    <button type="submit" lang="he" aria-pressed="{% if LANGUAGE_CODE == 'he' %}true{% else %}false{% endif %}">עברית</button>
+                </form>
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <input name="language" type="hidden" value="en-gb">
+                    <button type="submit" lang="en" aria-pressed="{% if LANGUAGE_CODE != 'he' %}true{% else %}false{% endif %}">EN</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</header>
 
-    {% block content %}{% endblock %}
-</div>
+<main id="main">
+    <div class="wrap">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="notice notice--ok" data-reveal>
+                    <span class="notice__icon" aria-hidden="true">OK</span>
+                    <div>{{ message }}</div>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
 
-<div id="footer">
-    {% block footer %}
-        <hr/>
-    {% endblock %}
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <strong style="color: var(--paper); font-family: var(--font-display);">CodeGuru <span style="color: var(--red)">Xtreme</span></strong><br>
+            <span class="mono">{% trans "Submission arena" %} · {% now "Y" %}</span>
+        </div>
+        <nav aria-label="{% trans 'Footer' %}">
+            <a href="https://codeguru.co.il/Xtreme/" target="_blank" rel="noopener">{% trans "Competition page" %}</a>
+            <a href="https://codeguru.co.il/Xtreme/takanon.html" target="_blank" rel="noopener">{% trans "Rules" %}</a>
+            <a href="https://codeguru.co.il/Xtreme/tutorial/index.htm" target="_blank" rel="noopener">{% trans "Tutorial" %}</a>
+            <a href="mailto:support@codeguru.co.il?subject=CodeGuru%20Xtreme">{% trans "Contact" %}</a>
+        </nav>
+    </div>
     {% if LANGUAGE_CODE == 'he' %}
-        <p><small>האתר תורגם לעברית בלשון 'אתה' אך מיועד לכלל המגדרים :)</small></p>
+        <div class="wrap" style="margin-top: 1.2rem;">
+            <small>האתר מנוסח בלשון זכר/נקבה לסירוגין מטעמי נוחות, ומיועד לכלל המגדרים.</small>
+        </div>
     {% endif %}
-</div>
+</footer>
 </body>
-
 </html>

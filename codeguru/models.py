@@ -4,6 +4,8 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.utils.crypto import get_random_string
 from django.utils.translation import gettext_lazy as _
 
@@ -19,11 +21,8 @@ def validate_length(number, length=10):
         raise ValidationError("%s is not the correct length" % number)
 
 
-INVITE_TIMEOUT = 48
-
-
 def group_name_validator(name):
-    expression = re.compile(R"^[a-zA-Z0-9_]+$")
+    expression = re.compile(r"^[a-zA-Z0-9_]+$")
     if not expression.match(name):
         # translating using "_()" https://docs.djangoproject.com/en/5.1/ref/forms/validation/#raising-validationerror
         raise ValidationError(
@@ -48,6 +47,9 @@ class Competition(models.Model):
     )
     survivor_max_length = models.PositiveIntegerField(default=512)
 
+    class Meta:
+        ordering = ("name",)
+
     def __str__(self):
         return self.name
 
@@ -56,23 +58,29 @@ class Center(models.Model):
     name = models.CharField(max_length=50)
     ticker = models.CharField(max_length=3, unique=True, validators=[validate_center])
 
+    class Meta:
+        ordering = ("ticker",)
+
     def __str__(self) -> str:
         return f"{self.ticker} - {self.name}"
 
     def save(self, *args, **kwargs):
         self.ticker = self.ticker.upper()
-        return super(Center, self).save(*args, **kwargs)
+        return super().save(*args, **kwargs)
 
 
 class CgGroup(models.Model):
     name = models.CharField(max_length=30, unique=True, validators=[group_name_validator], verbose_name=_("Name"))
-    # acronym = models.CharField(max_length=3, validators=[validate_length], unique=True)
     owner = models.OneToOneField(User, on_delete=models.CASCADE)
     center = models.ForeignKey(Center, null=True, on_delete=models.CASCADE)
     competition = models.ForeignKey(Competition, null=True, on_delete=models.SET_NULL)
 
+    class Meta:
+        ordering = ("name",)
+
     def __str__(self):
-        return f"{self.center.ticker}_{self.name}"
+        ticker = self.center.ticker if self.center else "---"
+        return f"{ticker}_{self.name}"
 
 
 class Invite(models.Model):
@@ -82,6 +90,8 @@ class Invite(models.Model):
 
     @property
     def expired(self):
+        # Invite links stay valid for the whole competition; the group member cap
+        # (3 members) is what actually closes a group.
         return False
 
     def __str__(self):
@@ -92,7 +102,7 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     group = models.ForeignKey(CgGroup, null=True, on_delete=models.SET_NULL)
     score = models.IntegerField(default=0)
-    phone = models.CharField(max_length=10, validators=[validate_length], verbose_name=_("Phone Number"))
+    phone = models.CharField(max_length=10, blank=True, validators=[validate_length], verbose_name=_("Phone Number"))
 
     def __str__(self):
         return f"Profile of {self.user.username}"
@@ -107,8 +117,15 @@ class Message(models.Model):
 
     date = models.DateField()
 
+    class Meta:
+        ordering = ("-date",)
+
     def __str__(self) -> str:
         return f"{self.title_en} ({self.date})"
 
-    def save(self, *args, **kwargs):
-        return super(Message, self).save(*args, **kwargs)
+
+@receiver(post_save, sender=User)
+def ensure_profile(sender, instance, created, **kwargs):
+    """Every user needs a profile row; pages assume `user.profile` exists."""
+    if created:
+        Profile.objects.get_or_create(user=instance)

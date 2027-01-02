@@ -74,7 +74,19 @@ class SurvivorMachineCodeValidator:
     If signature is required for the relevant competition, this validator also verifies the file matches the signature
     """
 
-    def __init__(self, competition: Competition) -> None:
+    DEFAULT_MAX_LENGTH = 512
+
+    def __init__(self, competition: Competition | None) -> None:
+        # Practice wars (and zombie wars) are not attached to a competition: they
+        # use the default size limit and require no signature.
+        if competition is None:
+            self.max_length = self.DEFAULT_MAX_LENGTH
+            self.signature_enabled = False
+            self.signature_gap = 1
+            self.signature_offset = 0
+            self.signature_byte = 0
+            return
+
         self.max_length = competition.survivor_max_length
         self.signature_enabled = competition.survivor_signature_enabled
         self.signature_gap = competition.survivor_signature_gap

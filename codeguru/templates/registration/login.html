@@ -1,15 +1,52 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block title %}{% trans "Log in" %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
+
 {% block content %}
-<form method="post" action=".">
-  {% csrf_token %} 
-  {{ form.as_p }}
+<div class="auth">
+    <section class="auth__panel" data-reveal>
+        <div class="eyebrow">{% trans "Welcome back" %}</div>
+        <h1>{% trans "Log in" %}</h1>
+        <p class="dim">{% trans "Enter the arena: submit survivors, upload solutions and follow your group." %}</p>
 
-  <input type="submit" value="{% trans 'Log in' %}" />
-  <input type="hidden" name="next" value="{{ next }}" />
-</form>
+        {% if form.errors %}
+            <div class="notice notice--error">
+                <span class="notice__icon" aria-hidden="true">!</span>
+                <div>{% trans "The username or password is incorrect. Please try again." %}</div>
+            </div>
+        {% endif %}
 
-<p>{% trans "Forgot password" %}? <a href="{% url 'password_reset' %}">{% trans "Reset it" %}</a>!</p>
-<p>{% trans "Not member" %}? <a href="{% url 'register' %}">{% trans "Register" %}</a>!</p>
+        <form method="post" action=".">
+            {% csrf_token %}
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">{% trans "Username" %}</label>
+                {{ form.username }}
+            </div>
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
+                {{ form.password }}
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-actions">
+                <button class="btn btn--block" type="submit">{% trans "Log in" %}</button>
+            </div>
+        </form>
+
+        <p class="mt-3 dim">
+            <a href="{% url 'password_reset' %}">{% trans "Forgot your password?" %}</a>
+            · {% trans "No account yet?" %} <a href="{% url 'register' %}">{% trans "Sign up" %}</a>
+        </p>
+    </section>
+
+    <aside class="auth__aside" data-reveal="100">
+        <div class="eyebrow">{% trans "CodeGuru Xtreme" %}</div>
+        <h2>{% trans "Teams of three, one arena" %}</h2>
+        <ul class="auth__list">
+            <li><b>01</b><span>{% trans "Write survivors in 8086 assembly and upload them before the deadline." %}</span></li>
+            <li><b>02</b><span>{% trans "Submit riddle solutions as a single zip per group." %}</span></li>
+            <li><b>03</b><span>{% trans "The group owner uploads; every member can follow the group page." %}</span></li>
+        </ul>
+    </aside>
+</div>
 {% endblock %}
