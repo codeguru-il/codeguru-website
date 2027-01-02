@@ -1,45 +1,145 @@
 {% extends "base.html" %}
-
-{% block content %}
 {% load i18n %}
 
-<h2>{% trans "Statistics:" %}</h2>
-{% trans "Number of Groups: " %}{{ groups.count }}<br>
-{% trans "Number of Users: " %}{{ users.count }}
+{% block title %}{% trans "CodeGuru Xtreme — submission arena" %}{% endblock %}
 
-<h2>{% trans "Messages board:" %}</h2>
-<ul style="overflow-y: scroll; max-height:400px;">
-    {% for i, msg in messages %}
-        {% if LANGUAGE_CODE == 'en' %}
-            <li>
-                <strong>{{ msg.title_en|safe }} ({{ msg.date }})</strong>
-                <br>
-                <p>
-                {{ msg.description_en|safe|linebreaks }}
-                </p>
-            </li>
-        {% else %}
-            <li>
-                <strong>{{ msg.title_he|safe }} ({{ msg.date }})</strong>
-                <br>
-                <p>
-                {{ msg.description_he|safe|linebreaks }}
-                </p>
-            </li>
-        {% endif %}
-        
-        <br>
-    {% empty %}
-        {% trans "No messages yet. stay tuned." %}
-    {% endfor %}
-</ul>
+{% block content %}
 
-<h2>{% trans "Here are the registered groups:" %}</h2>
-<ul>
-{% for group in groups %}
-    <li><a href="{% url 'group' group.id %}">{{ group.center.ticker }}_{{ group.name }}</a></li>
-{% endfor %}
-</ul>
+<section class="hero">
+    <div>
+        <div class="eyebrow" data-reveal>{% trans "CodeGuru Xtreme" %} · 2027</div>
+        <h1 class="hero__title" data-reveal="60">
+            {% trans "Your arena" %}<br>
+            <span class="accent">{% trans "starts here" %}</span>
+        </h1>
+        <p class="hero__sub" data-reveal="120">
+            {% trans "This is the submission site of the CodeGuru Xtreme competition: upload your survivors, submit solutions and follow every group in the arena." %}
+        </p>
+        <div class="hero__actions" data-reveal="180">
+            {% if user.is_authenticated %}
+                <a class="btn" href="{% url 'group' %}">{% trans "My group" %}</a>
+                <a class="btn btn--ghost" href="{% url 'challenges' %}">{% trans "Challenges" %}</a>
+            {% else %}
+                <a class="btn" href="{% url 'register' %}">{% trans "Sign up" %}</a>
+                <a class="btn btn--ghost" href="{% url 'login' %}">{% trans "Log in" %}</a>
+            {% endif %}
+        </div>
+        <div class="hero__meta" data-reveal="240">
+            <div>{% trans "Groups" %}<strong data-count="{{ groups.count }}">{{ groups.count }}</strong></div>
+            <div>{% trans "Participants" %}<strong data-count="{{ users.count }}">{{ users.count }}</strong></div>
+            <div>{% trans "Open challenges" %}<strong data-count="{{ active_challenges }}">{{ active_challenges }}</strong></div>
+        </div>
+    </div>
 
+    <div class="stage" aria-hidden="true">
+        <div class="stage__glow"></div>
+        <div class="stage__sphere">
+            <div class="stage__ring"></div>
+            <div class="stage__ring"></div>
+            <div class="stage__ring"></div>
+            <div class="stage__ring"></div>
+            <div class="stage__ring"></div>
+            <div class="stage__ring"></div>
+            <div class="stage__ring stage__ring--h stage__ring--h1"></div>
+            <div class="stage__ring stage__ring--h stage__ring--h2"></div>
+            <div class="stage__ring stage__ring--h stage__ring--h3"></div>
+            <div class="stage__core"></div>
+        </div>
+        <div class="stage__orbit"><span class="stage__dot"></span></div>
+        <span class="stage__badge">8086 · 64KB arena</span>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">{% trans "Message board" %}</div>
+            <h2>{% trans "Latest updates" %}</h2>
+        </div>
+    </div>
+    <div class="messages">
+        {% for msg in board %}
+            <article class="message" data-reveal>
+                <div class="message__date">{{ msg.date|date:"d.m.Y" }}</div>
+                <div class="message__body">
+                    {% if LANGUAGE_CODE == 'he' %}
+                        <h3>{{ msg.title_he|safe }}</h3>
+                        {{ msg.description_he|safe|linebreaks }}
+                    {% else %}
+                        <h3>{{ msg.title_en|safe }}</h3>
+                        {{ msg.description_en|safe|linebreaks }}
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty" data-reveal>
+                <p>{% trans "No messages yet. Stay tuned." %}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">{% trans "Registered groups" %}</div>
+            <h2>{% trans "Who is in the arena" %}</h2>
+        </div>
+        <p class="muted mono" style="margin: 0;">{{ groups.count }} {% trans "groups" %}</p>
+    </div>
+
+    <div class="toolbar">
+        <input type="search" data-group-filter placeholder="{% trans 'Search group or center…' %}" aria-label="{% trans 'Search groups' %}">
+        <span class="toolbar__count" data-group-count>{{ groups.count }} / {{ groups.count }}</span>
+    </div>
+
+    <div class="groups">
+        {% for group in groups %}
+            <a class="group-card" href="{% url 'group' group.id %}"
+               data-group-card
+               data-search="{{ group.name|lower }} {{ group.center.ticker|default:''|lower }} {{ group.center.name|default:''|lower }}"
+               data-reveal>
+                <span class="group-card__name">{{ group.name }}</span>
+                <span class="group-card__meta">
+                    <span class="group-card__ticker">{{ group.center.ticker|default:"—" }}</span>
+                    <span>{% if group.competition %}{{ group.competition.name }}{% else %}{% trans "No competition" %}{% endif %}</span>
+                </span>
+            </a>
+        {% empty %}
+            <div class="empty" style="grid-column: 1 / -1;">
+                <p>{% trans "No groups are registered yet." %}</p>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="empty" data-group-empty hidden style="margin-top: 1rem;">
+        <p>{% trans "No group matches that search." %}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">{% trans "How it works" %}</div>
+            <h2>{% trans "From sign-up to submission" %}</h2>
+        </div>
+    </div>
+    <div class="stats">
+        <div class="stat" data-reveal>
+            <div class="stat__value stat__value--red">01</div>
+            <div class="stat__label">{% trans "Create an account" %}</div>
+            <p class="dim mt-2">{% trans "Sign up with your name, school and a phone number, then pick your competition." %}</p>
+        </div>
+        <div class="stat" data-reveal="80">
+            <div class="stat__value stat__value--red">02</div>
+            <div class="stat__label">{% trans "Join or open a group" %}</div>
+            <p class="dim mt-2">{% trans "Three members per group. The owner shares an invite link and everyone joins in one click." %}</p>
+        </div>
+        <div class="stat" data-reveal="160">
+            <div class="stat__value stat__value--red">03</div>
+            <div class="stat__label">{% trans "Submit and compete" %}</div>
+            <p class="dim mt-2">{% trans "Upload survivors and solutions before the deadline, and watch your score in the arena." %}</p>
+        </div>
+    </div>
+</section>
 
 {% endblock %}
