@@ -1,23 +1,46 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block content %}
-<h1>{% trans "Active Challenges" %}:</h1>
-<ul>
-{% for challenge in challenges %}
-    <li>
-        {% if challenge.get_my_model_name == "war" %}
-        <a href="{% url 'war_page' challenge.id %}">{{ challenge.title }}</a> ( {{ challenge.start_date|date:"Y-m-d H:i:s" }} -> {{ challenge.end_date|date:"Y-m-d H:i:s" }} )
-        {% endif %}
+{% block title %}{% trans "Challenges" %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
 
-        {% if challenge.get_my_model_name == "riddle" %}
-        <a href="{% url 'riddle_page' challenge.id %}">{{ challenge.title }}</a> ( {{ challenge.start_date|date:"Y-m-d H:i:s" }} -> {{ challenge.end_date|date:"Y-m-d H:i:s" }} )
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{% trans "Arena" %}</div>
+        <h1>{% trans "Challenges" %}</h1>
+        <p class="lede mb-0">{% trans "Every war and riddle you can submit to. Locked challenges open once their requirements are solved." %}</p>
+    </div>
+    <span class="pill">{{ challenges|length }} {% trans "total" %}</span>
+</div>
+
+{% if challenges %}
+<div class="challenges">
+    {% for challenge in challenges %}
+        {% if challenge.get_my_model_name == "war" %}
+            {% url 'war_page' challenge.id as challenge_url %}
+            <a class="challenge-card" href="{{ challenge_url }}" data-reveal data-tilt>
+        {% else %}
+            {% url 'riddle_page' challenge.id as challenge_url %}
+            <a class="challenge-card" href="{{ challenge_url }}" data-reveal data-tilt>
         {% endif %}
-        - {% if challenge.active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
-    </li>
-{% empty %}
-    {% trans "No challenges yet." %}
-{% endfor %}
-</ul>
+                <span class="challenge-card__kind">{% if challenge.get_my_model_name == "war" %}{% trans "War" %}{% else %}{% trans "Riddle" %}{% endif %}</span>
+                <h2 class="challenge-card__title">{{ challenge.title }}</h2>
+                <div class="challenge-card__meta">
+                    {% if challenge.active %}
+                        <span class="pill pill--live">{% trans "Active" %}</span>
+                    {% else %}
+                        <span class="pill pill--off">{% trans "Inactive" %}</span>
+                    {% endif %}
+                    <span>{{ challenge.start_date|date:"d.m.Y H:i" }} → {{ challenge.end_date|date:"d.m.Y H:i" }}</span>
+                </div>
+            </a>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="empty">
+        <p>{% trans "No challenges yet. Stay tuned." %}</p>
+    </div>
+{% endif %}
 
 {% endblock %}
