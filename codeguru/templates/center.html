@@ -1,14 +1,41 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block title %}{% if center %}{{ center.name }}{% else %}{% trans "Center" %}{% endif %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
+
 {% block content %}
 
-<h1>{{ center.ticker }} - {{ center.name }}</h1>
+<div class="crumbs">
+    <a href="{% url 'index' %}">{% trans "Home" %}</a>
+    <span aria-hidden="true">/</span>
+    <span>{% trans "Center" %}</span>
+</div>
 
-<ul>
-{% for group in groups %}
-    <li><a href="{% url 'group' group.id %}">{{ group.name }}</a>{% if group == user.profile.group %} - Your group{% endif %}</li>
-{% endfor %}
-</ul>
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{{ center.ticker|default:"—" }}</div>
+        <h1>{% if center %}{{ center.name }}{% else %}{% trans "Center not found" %}{% endif %}</h1>
+    </div>
+    <span class="pill">{{ groups.count }} {% trans "groups" %}</span>
+</div>
 
-{% endblock content %}
+{% if groups %}
+    <div class="groups">
+        {% for group in groups %}
+            <a class="group-card" href="{% url 'group' group.id %}" data-reveal>
+                <span class="group-card__name">{{ group.name }}</span>
+                <span class="group-card__meta">
+                    <span class="group-card__ticker">{{ center.ticker }}</span>
+                    {% if user.is_authenticated and group == user.profile.group %}<span class="pill pill--accent">{% trans "Your group" %}</span>{% endif %}
+                </span>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">
+        <p>{% trans "No groups from this center yet." %}</p>
+        <a class="btn btn--sm" href="{% url 'group' %}">{% trans "Open a group" %}</a>
+    </div>
+{% endif %}
+
+{% endblock %}
