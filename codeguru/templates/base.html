@@ -9,6 +9,13 @@
     <script>document.documentElement.classList.add("js");</script>
     <meta property="og:title" content="{% block og_title %}{% trans 'CodeGuru Xtreme' %}{% endblock %}">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CodeGuru Xtreme">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'codeguru/og-xtreme.png' %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
