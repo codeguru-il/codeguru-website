@@ -1,21 +1,46 @@
 {% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Something needs your attention" %} · {% trans "CodeGuru Xtreme" %}{% endblock %}
 
 {% block content %}
-<meta http-equiv="refresh" content="3;url={% url 'index' %}" />
 
-{% if form is not None %}
-    {% if form.errors %}
-        {% for field in form %}
-            {% for error in field.errors %}
-                {{ error }}
-            {% endfor %}
-        {% endfor %}
-        {% for error in form.non_field_errors %}
-            {{ error }}
-        {% endfor %}
-    {% endif %}
-{% else %}
-    <p>{{ error_message }}</p>
-{% endif %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">{% trans "Notice" %}</div>
+        <h1>{% trans "Something needs your attention" %}</h1>
+    </div>
+</div>
 
-{% endblock content %}
+<div class="split">
+    <div>
+        {% if form is not None %}
+            {% if form.errors %}
+                <div class="notice notice--error">
+                    <span class="notice__icon" aria-hidden="true">!</span>
+                    <div>
+                        <strong>{% trans "Please fix the fields below:" %}</strong>
+                        <ul>
+                            {% for field in form %}
+                                {% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="notice notice--error">
+                <span class="notice__icon" aria-hidden="true">!</span>
+                <div>{{ error_message }}</div>
+            </div>
+        {% endif %}
+
+        <div class="form-actions">
+            <a class="btn" href="{% url 'index' %}">{% trans "Back to the arena" %}</a>
+            <button class="btn btn--ghost" type="button" onclick="history.back()">{% trans "Go back" %}</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
