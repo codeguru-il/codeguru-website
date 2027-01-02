@@ -30,11 +30,6 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Compile translation catalogues
-        run: |
-          if ! command -v msgfmt >/dev/null; then sudo apt-get update && sudo apt-get install -y gettext; fi
-          python manage.py compilemessages -l he
-        
       # Optional: Add step to run tests here (PyTest, Django test suites, etc.)
 
       - name: Zip artifact for deployment
