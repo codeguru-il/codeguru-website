@@ -92,6 +92,9 @@ def download_war(request, id, fieldname):
         group = profile.group
         war = War.objects.get(id=id)
 
+        if not is_group_allowed_for_challenge(war, group):
+            return HttpResponseNotFound("Not Found")
+
         bin = fieldname.split("_")[0] == "bin"
         idx = fieldname.split("_")[-1]
 
@@ -149,6 +152,10 @@ def war_page(request, id):
         if request.method == "POST":
             if not war.active:
                 return error(request, gettext("Upload failed. This challenge is inactive."))
+            # The page hides the form until the prerequisites are met, but the
+            # check has to happen here too: a crafted POST must not skip them.
+            if not is_solved_requirements:
+                return error(request, gettext("Upload failed. Finish the required challenges first."))
             form = SurvivorSubmissionForm(request.POST, request.FILES, war=war)
             if form.is_valid():
                 for surv in prev_surv:

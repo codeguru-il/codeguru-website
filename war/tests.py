@@ -110,6 +110,23 @@ class ChallengeAccessTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(Survivor.objects.filter(war=self.war).count(), 0)
 
+    def test_upload_rejected_until_required_riddle_is_solved(self):
+        from .models import Survivor
+
+        self.war.required_riddles.add(self.riddle)
+        self.client.force_login(self.user)
+        response = self.client.post(
+            reverse("war_page", args=[self.war.id]),
+            {
+                "asm_1": SimpleUploadedFile("s1.asm", b"mov ax, 0"),
+                "bin_1": SimpleUploadedFile("s1.bin", b"\x90\x90\x90"),
+                "asm_2": SimpleUploadedFile("s2.asm", b"mov bx, 0"),
+                "bin_2": SimpleUploadedFile("s2.bin", b"\x90\x90\x90"),
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(Survivor.objects.filter(war=self.war).count(), 0)
+
     def test_riddle_page_renders_for_owner(self):
         self.client.force_login(self.user)
         response = self.client.get(reverse("riddle_page", args=[self.riddle.id]))
