@@ -172,6 +172,7 @@ TRANSLATIONS = {
     # --- challenges ---------------------------------------------------------
     "Arena": "זירה",
     "Live arena": "זירה חיה",
+    "Solution file (.zip)": "קובץ פתרון (zip)",
     "Assembly source file: ": "קובץ מקור (asm): ",
     "Binary file: ": "קובץ בינארי (bin): ",
     "Please upload .zip file": "יש להעלות קובץ zip",

@@ -24,3 +24,4 @@ class RiddleSubmissionForm(forms.ModelForm):
     class Meta:
         model = RiddleSolution
         fields = ("riddle_solution",)
+        labels = {"riddle_solution": _("Solution file (.zip)")}

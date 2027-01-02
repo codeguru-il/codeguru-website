@@ -917,6 +917,9 @@ msgstr "חתימה לא תקינה."
 msgid "Live arena"
 msgstr "זירה חיה"
 
+msgid "Solution file (.zip)"
+msgstr "קובץ פתרון (zip)"
+
 #~ msgid "New Center"
 #~ msgstr "מרכז חדש"
 
